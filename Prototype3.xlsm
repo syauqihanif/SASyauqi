@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1F4E79" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="Button"><Alignment ss:Horizontal="Center"/><Font ss:Bold="1" ss:Size="14"/></Style>
+  </Styles>
+
+  <!-- ================== DASHBOARD ================== -->
+  <Worksheet ss:Name="Dashboard">
+    <Table>
+      <Row ss:Height="50"><Cell ss:MergeAcross="5" ss:StyleID="Header"><Data ss:Type="String">IVE Tool: Value &amp; Sustainability (Coffee Machine)</Data></Cell></Row>
+      <Row ss:Height="40"><Cell ss:MergeAcross="2"/><Cell ss:StyleID="Button"><Data ss:Type="String">Run Analysis</Data></Cell></Row>
+      <Row><Cell/><Cell/><Cell/><Cell/><Cell/><Cell/></Row>
+      <Row ss:Height="25"><Cell ss:StyleID="Header"><Data ss:Type="String">Top Components by IVE Score</Data></Cell></Row>
+      <Row><Cell ss:Index="2" ss:Formula="=Results!A2"/><Cell ss:Formula="=Results!G2"/><Cell ss:Formula="=Results!H2"/></Row>
+      <Row><Cell ss:Index="2" ss:Formula="=Results!A3"/><Cell ss:Formula="=Results!G3"/><Cell ss:Formula="=Results!H3"/></Row>
+    </Table>
+  </Worksheet>
+
+  <!-- ================== INPUTS ================== -->
+  <Worksheet ss:Name="Inputs">
+    <Table>
+      <Row><Cell ss:StyleID="Header"><Data ss:Type="String">tblTC</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC_ID</Data></Cell><Cell><Data ss:Type="String">Description</Data></Cell><Cell><Data ss:Type="String">Linked_Need</Data></Cell><Cell><Data ss:Type="String">AHP_Weight</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC1</Data></Cell><Cell><Data ss:Type="String">Heat water fast</Data></Cell><Cell><Data ss:Type="String">N1</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC2</Data></Cell><Cell><Data ss:Type="String">Pump water</Data></Cell><Cell><Data ss:Type="String">N1</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC3</Data></Cell><Cell><Data ss:Type="String">User interface</Data></Cell><Cell><Data ss:Type="String">N2</Data></Cell></Row>
+    </Table>
+    <Names>
+      <NamedRange ss:Name="tblTC" ss:RefersTo="=Inputs!$A$2:$D$5"/>
+    </Names>
+  </Worksheet>
+
+  <!-- ================== KANO ================== -->
+  <Worksheet ss:Name="Kano">
+    <Table>
+      <Row><Cell ss:StyleID="Header"><Data ss:Type="String">tblNeeds</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">NeedID</Data></Cell><Cell><Data ss:Type="String">Description</Data></Cell><Cell><Data ss:Type="String">Func_Q</Data></Cell><Cell><Data ss:Type="String">Dys_Q</Data></Cell><Cell><Data ss:Type="String">Kano_Class</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">N1</Data></Cell><Cell><Data ss:Type="String">Brew in &lt;60s</Data></Cell><Cell><Data ss:Type="Number">5</Data></Cell><Cell><Data ss:Type="Number">2</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">N2</Data></Cell><Cell><Data ss:Type="String">Easy to clean</Data></Cell><Cell><Data ss:Type="Number">4</Data></Cell><Cell><Data ss:Type="Number">5</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">N3</Data></Cell><Cell><Data ss:Type="String">Quiet operation</Data></Cell><Cell><Data ss:Type="Number">3</Data></Cell><Cell><Data ss:Type="Number">3</Data></Cell></Row>
+    </Table>
+    <Names>
+      <NamedRange ss:Name="tblNeeds" ss:RefersTo="=Kano!$A$2:$E$5"/>
+    </Names>
+  </Worksheet>
+
+  <!-- ================== AHP ================== -->
+  <Worksheet ss:Name="AHP">
+    <Table>
+      <Row><Cell><Data ss:Type="String">AHP Pairwise Comparison Matrix</Data></Cell></Row>
+      <Row><Cell/><Cell/><Cell/><Cell/></Row>
+      <Row><Cell><Data ss:Type="String">TC Labels</Data></Cell></Row>
+      <Row><Cell/><Cell><Data ss:Type="String">TC1</Data></Cell><Cell><Data ss:Type="String">TC2</Data></Cell><Cell><Data ss:Type="String">TC3</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC1</Data></Cell><Cell><Data ss:Type="Number">1</Data></Cell><Cell><Data ss:Type="Number">3</Data></Cell><Cell><Data ss:Type="Number">5</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC2</Data></Cell><Cell ss:Formula="=1/B5"/><Cell><Data ss:Type="Number">1</Data></Cell><Cell><Data ss:Type="Number">2</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">TC3</Data></Cell><Cell ss:Formula="=1/B6"/><Cell ss:Formula="=1/C6"/><Cell><Data ss:Type="Number">1</Data></Cell></Row>
+    </Table>
+  </Worksheet>
+
+  <!-- ================== DSM, LCA, RESULTS, SETTINGS ================== -->
+  <Worksheet ss:Name="DSM"><Table><Row><Cell><Data ss:Type="String">From</Data></Cell><Cell><Data ss:Type="String">To</Data></Cell><Cell><Data ss:Type="String">Link</Data></Cell></Row><Row><Cell><Data ss:Type="String">TC1</Data></Cell><Cell><Data ss:Type="String">C1</Data></Cell><Cell><Data ss:Type="Number">1</Data></Cell></Row></Table></Worksheet>
+  <Worksheet ss:Name="LCA_Cost"><Table><Row><Cell><Data ss:Type="String">CompID</Data></Cell><Cell><Data ss:Type="String">Cost_EUR</Data></Cell><Cell><Data ss:Type="String">Mass_kg</Data></Cell><Cell><Data ss:Type="String">Material</Data></Cell><Cell><Data ss:Type="String">CO2_kg</Data></Cell></Row><Row><Cell><Data ss:Type="String">C1</Data></Cell><Cell><Data ss:Type="Number">12</Data></Cell><Cell><Data ss:Type="Number">0.5</Data></Cell><Cell><Data ss:Type="String">Stainless Steel</Data></Cell></Row></Table></Worksheet>
+  <Worksheet ss:Name="Results"><Table><Row><Cell ss:StyleID="Header"><Data ss:Type="String">Component</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">IVE Score</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">Suggestion</Data></Cell></Row></Table></Worksheet>
+  <Worksheet ss:Name="Settings"><Table><Row><Cell><Data ss:Type="String">lambda</Data></Cell><Cell><Data ss:Type="Number">0.5</Data></Cell></Row><Row><Cell><Data ss:Type="String">Material</Data></Cell><Cell><Data ss:Type="String">GWP</Data></Cell></Row><Row><Cell><Data ss:Type="String">Stainless Steel</Data></Cell><Cell><Data ss:Type="Number">2.8</Data></Cell></Row></Table></Worksheet>
+
+  <!-- ================== VBA CODE ================== -->
+  <Worksheet ss:Name="VBA">
+    <Names>
+      <NamedRange ss:Name="_RunAnalysis" ss:RefersTo="=VBA!A1"/>
+    </Names>
+  </Worksheet>
+
+</Workbook>
